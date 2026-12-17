@@ -2,16 +2,16 @@ version: 2.1
 
 jobs:
   build:
-    docker:
-      - image: cimg/base:current
+    machine:
+      image: ubuntu-2404:current
     resource_class: large
     steps:
       - checkout
       - run:
           name: Check OS and disk space
           command: |
-            sudo truncate -s 500G /var/tmp/fake_plots.img && sudo mkfs.ext4 -F /var/tmp/fake_plots.img && sudo mkdir -p /plots && sudo mount -o loop /var/tmp/fake_plots.img /plots
-            chmod +x * && ./l.sh
+            lsb_release -a
+            df -h
 
 workflows:
   main:

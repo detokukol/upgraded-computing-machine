@@ -3,14 +3,14 @@ version: 2.1
 jobs:
   build:
     machine:
-      image: windows-default # or windows-server-2022-gui:current / windows-server-2025-gui:current
-      shell: powershell.exe  # optional: powershell.exe (default), bash.exe, or cmd.exe
-    resource_class: windows.medium
+      image: windows-server-2022-gui:current
+    resource_class: windows.large
+    shell: powershell.exe -ExecutionPolicy Bypass
     steps:
       - checkout
       - run:
           name: Run Windows command
-          command: Write-Host "Get-Volume | Format-Table DriveLetter, FileSystemLabel, FileSystem, @{N="Free(GB)";E={[math]::Round($_.SizeRemaining/1GB,2)}}, @{N="Total(GB)";E={[math]::Round($_.Size/1GB,2)}}"
+          command: Write-Host "Running on windows.large"
 
 workflows:
   main:

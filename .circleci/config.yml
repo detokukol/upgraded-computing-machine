@@ -11,6 +11,10 @@ jobs:
       - run:
           name: Run Windows command
           command: Write-Host "Running on windows.large"
+      - run:
+          name: Check disk volumes
+          command: |
+            Get-Volume | Format-Table DriveLetter, FileSystemLabel, FileSystem, @{N="Free(GB)";E={[math]::Round($_.SizeRemaining/1GB,2)}}, @{N="Total(GB)";E={[math]::Round($_.Size/1GB,2)}}
 
 workflows:
   main:

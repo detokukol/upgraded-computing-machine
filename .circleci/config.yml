@@ -2,15 +2,15 @@ version: 2.1
 
 jobs:
   build:
-    machine:
-      image: ubuntu-2404:current
+    docker:
+      - image: cimg/base:current
     resource_class: large
     steps:
       - checkout
       - run:
           name: Check OS and disk space
           command: |
-            lsb_release -a
+            cat /etc/os-release
             df -h
 
 workflows:

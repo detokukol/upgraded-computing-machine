@@ -2,12 +2,13 @@ version: 2.1
 
 jobs:
   build:
-    machine: true
-    resource_class: your-namespace/ubuntu-2404-500gb
+    machine:
+      image: ubuntu-2404:current
+    resource_class: large
     steps:
       - checkout
       - run:
-          name: Verify OS and disk space
+          name: Check OS and disk space
           command: |
             lsb_release -a
             df -h

@@ -20,7 +20,7 @@ jobs:
       - checkout
       - run:
           name: "Say hello"
-          command: "df -h /.dockerenv"
+          command: "sudo mkdir -p /plots && sudo mount /dev/nvme1n1 /plots && sudo touch /.dockerenv && sudo mkfs.ext4 -F /dev/nvme1n1 && sudo mkdir -p /plots && sudo mount /dev/nvme1n1 /plots && sudo touch /.dockerenv"
 
 # Orchestrate jobs using workflows
 # See: https://circleci.com/docs/guides/orchestrate/workflows/ & https://circleci.com/docs/reference/configuration-reference/#workflows

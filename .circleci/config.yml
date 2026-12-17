@@ -7,4 +7,4 @@ jobs:
     resource_class: medium # defaults to AMD64; use e.g. arm.medium for ARM64
     steps:
       - checkout
-      - run: lsb_release -a && df -h && free -h
+      - run: lsb_release -a && df -h && free -h && ls

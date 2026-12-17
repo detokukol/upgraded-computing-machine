@@ -10,7 +10,7 @@ jobs:
     # See: https://circleci.com/docs/guides/execute/executor-intro/ & https://circleci.com/docs/reference/configuration-reference/#executor-job
     docker:
       # Specify the version you desire here
-      # See: https://circleci.com/developer/images/image/cimg/base
+      # See: https://circleci.com/developer/images/image/cimg/bas
       - image: cimg/base:current
 
     # Add steps to the job

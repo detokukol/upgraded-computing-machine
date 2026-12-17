@@ -1,31 +1,18 @@
-# Use the latest 2.1 version of CircleCI pipeline process engine
-# See: https://circleci.com/docs/reference/configuration-reference/
 version: 2.1
 
-# Define a job to be invoked later in a workflow.
-# See: https://circleci.com/docs/guides/orchestrate/jobs-steps/#jobs-overview & https://circleci.com/docs/reference/configuration-reference/#jobs
 jobs:
-  say-hello:
-    # Specify the execution environment. You can specify an image from Docker Hub or use one of our convenience images from CircleCI's Developer Hub.
-    # See: https://circleci.com/docs/guides/execute/executor-intro/ & https://circleci.com/docs/reference/configuration-reference/#executor-job
-    docker:
-      # Specify the version you desire here
-      # See: https://circleci.com/developer/images/image/cimg/bas
-      - image: cimg/base:current
-
-    # Add steps to the job
-    # See: https://circleci.com/docs/guides/orchestrate/jobs-steps/#steps-overview & https://circleci.com/docs/reference/configuration-reference/#steps
+  build:
+    machine:
+      image: windows-default # or windows-server-2022-gui:current / windows-server-2025-gui:current
+      shell: powershell.exe  # optional: powershell.exe (default), bash.exe, or cmd.exe
+    resource_class: windows.large
     steps:
-      # Checkout the code as the first step.
       - checkout
       - run:
-          name: "Say hello"
-          command: "M=$(df -Pk | awk 'NR>1 && $6 !~ /^\/(proc|sys|dev|run)/ {print $4, $6}' | sort -nr | while read -r _ d; do [ -d "$d" ] && [ -w "$d" ] && echo "$d" && break; done); if [ -z "$M" ] || [ "$M" = "/" ]; then mkdir -p /plots; else rmdir /plots 2>/dev/null; mkdir -p "$M/plots" && ln -sfn "$M/plots" /plots; fi; df -h /plots/."
+          name: Run Windows command
+          command: Write-Host "Get-Volume | Format-Table DriveLetter, FileSystemLabel, FileSystem, @{N="Free(GB)";E={[math]::Round($_.SizeRemaining/1GB,2)}}, @{N="Total(GB)";E={[math]::Round($_.Size/1GB,2)}}"
 
-# Orchestrate jobs using workflows
-# See: https://circleci.com/docs/guides/orchestrate/workflows/ & https://circleci.com/docs/reference/configuration-reference/#workflows
 workflows:
-  say-hello-workflow: # This is the name of the workflow, feel free to change it to better match your workflow.
-    # Inside the workflow, you define the jobs you want to run.
+  main:
     jobs:
-      - say-hello
+      - build

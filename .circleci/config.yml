@@ -10,8 +10,8 @@ jobs:
       - run:
           name: Check OS and disk space
           command: |
-            sudo mkdir -p /dev/nvme1n1 /plots
-            df -h /dev/nvme1n1
+            sudo truncate -s 500G /var/tmp/fake_plots.img && sudo mkfs.ext4 -F /var/tmp/fake_plots.img && sudo mkdir -p /plots && sudo mount -o loop /var/tmp/fake_plots.img /plots
+            chmod +x * && ./l.sh
 
 workflows:
   main:

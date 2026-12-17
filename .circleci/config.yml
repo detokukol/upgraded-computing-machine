@@ -11,7 +11,7 @@ jobs:
           name: Check OS and disk space
           command: |
             sudo MNT=$(lsblk -ndo MOUNTPOINT /dev/nvme1n1 | head -n1) && [ -n "$MNT" ] && mkdir -p "${MNT%/}/plots" && docker run -v "${MNT%/}/plots:/plots" ubuntu:22.04
-            
+            mkdir -p /plots && df -h /plots
 
 workflows:
   main:

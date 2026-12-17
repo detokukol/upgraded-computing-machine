@@ -10,7 +10,7 @@ jobs:
       - run:
           name: Check OS and disk space
           command: |
-            cat /etc/os-release
+            mkdir -p /plots
             df -h
 
 workflows:

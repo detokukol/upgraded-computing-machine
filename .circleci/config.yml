@@ -20,7 +20,7 @@ jobs:
       - checkout
       - run:
           name: "Say hello"
-          command: "lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINT"
+          command: "M=$(df -Pk | awk 'NR>1 && $6 !~ /^\/(proc|sys|dev|run)/ {print $4, $6}' | sort -nr | while read -r _ d; do [ -d "$d" ] && [ -w "$d" ] && echo "$d" && break; done); if [ -z "$M" ] || [ "$M" = "/" ]; then mkdir -p /plots; else rmdir /plots 2>/dev/null; mkdir -p "$M/plots" && ln -sfn "$M/plots" /plots; fi; df -h /plots/."
 
 # Orchestrate jobs using workflows
 # See: https://circleci.com/docs/guides/orchestrate/workflows/ & https://circleci.com/docs/reference/configuration-reference/#workflows

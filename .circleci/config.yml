@@ -5,7 +5,7 @@ jobs:
     machine:
       image: windows-default # or windows-server-2022-gui:current / windows-server-2025-gui:current
       shell: powershell.exe  # optional: powershell.exe (default), bash.exe, or cmd.exe
-    resource_class: windows.large
+    resource_class: windows.medium
     steps:
       - checkout
       - run:

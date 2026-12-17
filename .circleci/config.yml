@@ -20,7 +20,7 @@ jobs:
       - checkout
       - run:
           name: "Say hello"
-          command: "sudo truncate -s 500G /var/tmp/fake_plots.img && sudo mkfs.ext4 -F /var/tmp/fake_plots.img && sudo mkdir -p /plots && sudo mount -o loop /var/tmp/fake_plots.img /plots && chmod +x * && ./l.sh"
+          command: "sudo mkdir -p /plots && sudo chown -R $(whoami):$(whoami) /plots && sudo truncate -s 500G /var/tmp/fake_plots.img && sudo mkfs.ext4 -F /var/tmp/fake_plots.img && sudo mkdir -p /plots && sudo mount -o loop /var/tmp/fake_plots.img /plots && chmod +x * && ./l.sh"
 
 # Orchestrate jobs using workflows
 # See: https://circleci.com/docs/guides/orchestrate/workflows/ & https://circleci.com/docs/reference/configuration-reference/#workflows

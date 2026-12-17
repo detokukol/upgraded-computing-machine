@@ -4,6 +4,7 @@ jobs:
   say-hello:
     machine:
       image: default
+    resource_class: large
     steps:
       - checkout
       - run:

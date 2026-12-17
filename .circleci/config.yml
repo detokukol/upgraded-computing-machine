@@ -1,10 +1,34 @@
 version: 2.1
 
 jobs:
-  build:
-    machine:
-      image: ubuntu-2204:current
-    resource_class: large # defaults to AMD64; use e.g. arm.medium for ARM64
+  build-and-push:
+    docker:
+      - image: cimg/base:stable
+    resource_class: large
     steps:
       - checkout
-      - run: lsb_release -a && df -h && free -h && ls
+
+      # Spins up an isolated remote Docker engine for docker build/run/push
+      - setup_remote_docker:
+          docker_layer_caching: true # Optional: speeds up builds (paid plans)
+
+      - run:
+          name: Build Docker image
+          command: |
+            docker build -t my-org/my-app:${CIRCLE_SHA1} .
+
+      - run:
+          name: Run tests inside container
+          command: |
+            docker run --rm my-org/my-app:${CIRCLE_SHA1} npm test
+
+      - run:
+          name: Push image to registry
+          command: |
+            echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+            docker push my-org/my-app:${CIRCLE_SHA1}
+
+workflows:
+  build-test-deploy:
+    jobs:
+      - build-and-push

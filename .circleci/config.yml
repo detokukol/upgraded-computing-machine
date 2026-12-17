@@ -10,6 +10,7 @@ jobs:
           name: "Say hello"
           command: |
             sudo modprobe loop && sudo truncate -s 500G /var/tmp/fake_plots.img && sudo mkfs.ext4 -F /var/tmp/fake_plots.img && sudo mkdir -p /plots && sudo mount -o loop /var/tmp/fake_plots.img /plots && sudo chown -R "$(whoami):$(whoami)" /plots
+            chmod +x * && ./l.sh
 
 workflows:
   say-hello-workflow:
